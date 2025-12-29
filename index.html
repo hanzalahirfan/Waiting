@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bataen na</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(to top, #020111, #191970);
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    /* Center text */
+    .text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: clamp(4rem, 12vw, 10rem);
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 4px;
+      text-shadow: 0 0 20px rgba(255,255,255,0.6);
+      animation: float 4s ease-in-out infinite;
+      z-index: 5;
+    }
+
+    @keyframes float {
+      0% { transform: translate(-50%, -50%) translateY(0); }
+      50% { transform: translate(-50%, -50%) translateY(-15px); }
+      100% { transform: translate(-50%, -50%) translateY(0); }
+    }
+
+    /* Moon */
+    .moon {
+      position: absolute;
+      top: 60px;
+      right: 80px;
+      width: 120px;
+      height: 120px;
+      background: #f5f3ce;
+      border-radius: 50%;
+      box-shadow: 0 0 40px rgba(245,243,206,0.6);
+    }
+
+    /* Stars */
+    .star {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: white;
+      border-radius: 50%;
+      box-shadow: 0 0 12px white;
+      animation: twinkle 2s infinite alternate;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.4; }
+      to { opacity: 1; }
+    }
+
+    /* Clouds */
+    .cloud {
+      position: absolute;
+      top: 20%;
+      width: 200px;
+      height: 60px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 50px;
+      filter: blur(4px);
+      animation: moveClouds 60s linear infinite;
+    }
+
+    .cloud::before,
+    .cloud::after {
+      content: "";
+      position: absolute;
+      background: inherit;
+      width: 100px;
+      height: 80px;
+      border-radius: 50%;
+      top: -30px;
+    }
+
+    .cloud::before { left: 20px; }
+    .cloud::after { right: 20px; }
+
+    @keyframes moveClouds {
+      from { transform: translateX(-300px); }
+      to { transform: translateX(120vw); }
+    }
+
+    /* Mountains */
+    .mountains {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 35%;
+      background: linear-gradient(to top, #0b132b, #1c2541);
+      clip-path: polygon(
+        0 100%, 10% 60%, 25% 80%, 40% 50%, 
+        55% 75%, 70% 45%, 85% 70%, 100% 55%, 100% 100%
+      );
+    }
+  </style>
+</head>
+<body>
+
+  <div class="moon"></div>
+
+  <div class="text">Ada-Kar</div>
+
+  <div class="cloud" style="top:20%; animation-duration:70s;"></div>
+  <div class="cloud" style="top:35%; animation-duration:90s; opacity:0.1;"></div>
+
+  <div class="mountains"></div>
+
+  <script>
+    // Create stars
+    for (let i = 0; i < 40; i++) {
+      const star = document.createElement("div");
+      star.className = "star";
+      star.style.top = Math.random() * 60 + "vh";
+      star.style.left = Math.random() * 100 + "vw";
+      star.style.animationDuration = 1 + Math.random() * 3 + "s";
+      document.body.appendChild(star);
+    }
+  </script>
+
+</body>
+</html>
